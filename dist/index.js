@@ -1882,9 +1882,8 @@ class LRParser extends Parser {
         if (dialect)
             for (let part of dialect.split(" ")) {
                 let id = values.indexOf(part);
-                if (id < 0)
-                    throw new Error(`Undefined dialect ${part} specified`);
-                flags[id] = true;
+                if (id >= 0)
+                    flags[id] = true;
             }
         let disabled = null;
         for (let i = 0; i < values.length; i++)
